@@ -10,10 +10,10 @@ EXPECT: good | medium | poor (optional note for yourself)
 ```
 
 **The 10 files shipped here are SYNTHETIC samples** (companies are labelled `SAMPLE ...`), written to calibrate
-the scorer for Sushmitha's profile (business/data analyst roles). Replace them with 10 real JDs you have seen
+the scorer for a business/data analyst profile. Replace them with 10 real JDs you have seen
 (paste the text into new files) for a proper check.
 
 ```bash
-python eval/run_eval.py sushmitha              # score + matched/missing skills (no LLM, free)
-python eval/run_eval.py sushmitha --tailor     # also tailor each JD and print the before/after diff (LLM, cached)
+python eval/run_eval.py <name>                  # score + matched/missing skills (no LLM, free)
+python eval/run_eval.py <name>     --tailor     # also tailor each JD and print the before/after diff (LLM, cached)
 ```
