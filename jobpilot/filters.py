@@ -37,8 +37,13 @@ def dedupe_key(company: str, title: str) -> str:
     return f"{norm_company(company)}|{norm_title(title)}"
 
 
+NON_UK = re.compile(r"\b(new york|usa|united states|canada|australia|india|ireland|germany|france|netherlands|spain|singapore|dubai|uae)\b")
+
+
 def is_uk(location: str) -> bool:
     loc = norm_text(location)
+    if NON_UK.search(loc):
+        return False
     if not loc:
         return True  # UK-only boards often leave it blank; don't drop
     return any(re.search(rf"\b{re.escape(m)}\b", loc) for m in UK_MARKERS)

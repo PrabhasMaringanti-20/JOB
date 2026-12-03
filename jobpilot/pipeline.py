@@ -77,7 +77,7 @@ def fetch(cand: CandidateConfig, sources: list[JobSource] | None = None, cfg: Se
                 posted_at=p.posted_at, dedupe_key=dedupe_key(p.company, p.title),
             ))
             new += 1
-        db.log_event(s, "fetched", cid, count=new, total=len(postings))
+        db.log_event(s, "fetched", cid, count=new, total=len(seen))
         s.commit()
     log.info("[%s] fetched %d postings, %d new", cand.name, len(postings), new)
     return new
@@ -305,7 +305,7 @@ def stats(name: str, since: datetime | None = None) -> dict[str, int]:
             eq = eq.where(db.Event.created_at >= since)
         matches = s.exec(mq).all()
         apps = s.exec(aq).all()
-        fetched = sum(json.loads(e.data_json).get("total", 0) for e in s.exec(eq))
+        fetched = sum(json.loads(e.data_json).get("count", 0) for e in s.exec(eq))  # new unique jobs
         order = ["to_apply", "applied", "replied", "interview", "offer"]
         reached = lambda st: sum(1 for a in apps if a.status in order[order.index(st):])  # noqa: E731
         return {

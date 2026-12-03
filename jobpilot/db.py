@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
+from pydantic import NaiveDatetime
 from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
@@ -12,7 +13,8 @@ from .config import ROOT, settings
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc).replace(tzinfo=None)
+    """Naive local time. All timestamps in the DB use the machine's local clock, matching date.today()."""
+    return datetime.now()
 
 
 class Candidate(SQLModel, table=True):
@@ -20,7 +22,7 @@ class Candidate(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name: str = Field(index=True, unique=True)
     telegram_chat_id: str = ""
-    created_at: datetime = Field(default_factory=utcnow)
+    created_at: NaiveDatetime = Field(default_factory=utcnow)
 
 
 class Job(SQLModel, table=True):
@@ -36,9 +38,9 @@ class Job(SQLModel, table=True):
     url: str = ""
     salary_min: float | None = None
     salary_max: float | None = None
-    posted_at: datetime | None = None
+    posted_at: NaiveDatetime | None = None
     dedupe_key: str = Field(default="", index=True)
-    fetched_at: datetime = Field(default_factory=utcnow)
+    fetched_at: NaiveDatetime = Field(default_factory=utcnow)
 
 
 class Match(SQLModel, table=True):
@@ -57,8 +59,8 @@ class Match(SQLModel, table=True):
     # scored -> filtered | below_threshold | tailored | tailor_failed -> notified -> approved | skipped
     status: str = "scored"
     output_dir: str = ""
-    scored_at: datetime = Field(default_factory=utcnow)
-    notified_at: datetime | None = None
+    scored_at: NaiveDatetime = Field(default_factory=utcnow)
+    notified_at: NaiveDatetime | None = None
 
     @property
     def matched_skills(self) -> list[str]:
@@ -82,8 +84,8 @@ class Application(SQLModel, table=True):
     title: str = ""
     # to_apply -> applied -> replied -> interview | rejected | offer
     status: str = "to_apply"
-    created_at: datetime = Field(default_factory=utcnow)
-    updated_at: datetime = Field(default_factory=utcnow)
+    created_at: NaiveDatetime = Field(default_factory=utcnow)
+    updated_at: NaiveDatetime = Field(default_factory=utcnow)
 
 
 class Event(SQLModel, table=True):
@@ -93,7 +95,7 @@ class Event(SQLModel, table=True):
     kind: str = Field(index=True)  # fetched, scored, tailored, notified, approved, skipped, applied, llm_call, ...
     ref_id: int | None = None
     data_json: str = "{}"
-    created_at: datetime = Field(default_factory=utcnow, index=True)
+    created_at: NaiveDatetime = Field(default_factory=utcnow, index=True)
 
 
 class LLMCache(SQLModel, table=True):
@@ -106,7 +108,7 @@ class LLMCache(SQLModel, table=True):
     input_tokens: int = 0
     output_tokens: int = 0
     cost_usd: float = 0
-    created_at: datetime = Field(default_factory=utcnow)
+    created_at: NaiveDatetime = Field(default_factory=utcnow)
 
 
 _engines: dict[str, object] = {}
