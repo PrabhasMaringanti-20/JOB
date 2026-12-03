@@ -1,0 +1,4 @@
+TITLE: Junior SAP Business Analyst
+COMPANY: SAMPLE Manufacturing Ltd
+EXPECT: medium
+Support our SAP S/4HANA programme. Gather requirements for Order-to-Cash processes, perform fit-gap analysis, write functional specifications, prepare and execute UAT test scripts and maintain a requirements traceability matrix. Hands-on SAP SD configuration experience preferred. 1-2 years of experience in an ERP environment.

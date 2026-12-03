@@ -1,0 +1,4 @@
+TITLE: Senior Business Intelligence Analyst
+COMPANY: SAMPLE Bank plc
+EXPECT: poor (seniority)
+Lead our BI function. Minimum 6+ years of experience in BI development with Power BI, SQL Server, SSIS and Azure. Line manage two analysts, own the data model and set reporting strategy. Python and Databricks desirable.

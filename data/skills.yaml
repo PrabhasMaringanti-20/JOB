@@ -82,7 +82,7 @@
 - {name: Content Moderation, aliases: [content moderation, moderation], category: ops}
 - {name: Record Management, aliases: [record management, records management, record keeping], category: ops}
 - {name: Data Protection, aliases: [data protection, gdpr, confidentiality], category: ops}
-- {name: Strategy, aliases: [business strategy, strategic planning], category: business}
+- {name: Business Strategy, aliases: [business strategy, strategic planning], category: business}
 - {name: Presentation Skills, aliases: [presentation skills, presentations, executive presentation, powerpoint presentations], category: soft}
 - {name: Microsoft PowerPoint, aliases: [powerpoint, ms powerpoint], category: tools}
 - {name: Microsoft Word, aliases: [ms word, microsoft word], category: tools}

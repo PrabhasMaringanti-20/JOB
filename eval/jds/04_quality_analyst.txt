@@ -1,0 +1,4 @@
+TITLE: Quality Analyst
+COMPANY: SAMPLE Contact Centre Solutions
+EXPECT: good
+Our Quality Analyst audits customer interactions against policy and regulatory requirements, identifies trends in errors, gives feedback to operational teams and reports quality metrics. You will help improve workflows and maintain consistent standards. Experience in quality assurance or auditing, Excel reporting and stakeholder communication required.

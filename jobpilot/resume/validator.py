@@ -25,6 +25,8 @@ FIXED_KEYS = {
     "work": ("name", "position", "startDate", "endDate", "location"),
     "projects": ("name", "startDate", "endDate", "type"),
 }
+# Words that inflate a claim ("Basic SQL" -> "Advanced SQL"); allowed only if the base resume uses them.
+INFLATION = re.compile(r"\b(expert|expertise|advanced|extensive|senior|specialist|certified|fluent|mastery|seasoned)\b", re.I)
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -101,7 +103,13 @@ def validate(
                 continue
             problems.append(f"{label}: name/term not in base resume: {w}")
 
-    # 5. cover letter length
+    # 5. claim inflation
+    for label, txt in (("resume", new_txt), ("cover letter", cover_letter)):
+        for w in sorted({m.lower() for m in INFLATION.findall(txt)}):
+            if w not in base_lower:
+                problems.append(f"{label}: inflated claim word not in base resume: {w}")
+
+    # 6. cover letter length
     if cover_letter and len(cover_letter.split()) > max_cover_words:
         problems.append(f"cover letter too long: {len(cover_letter.split())} words (max {max_cover_words})")
     return problems

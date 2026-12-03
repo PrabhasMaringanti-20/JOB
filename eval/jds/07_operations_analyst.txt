@@ -1,0 +1,4 @@
+TITLE: Operations Analyst
+COMPANY: SAMPLE Logistics UK
+EXPECT: good
+Analyse operational performance data, build Excel models and dashboards, track KPIs and identify process improvement opportunities. You will map processes, document procedures, and work cross-functionally with warehouse and finance teams. Graduates with an MBA or business degree welcome. Strong Excel essential; SQL or Power BI desirable.

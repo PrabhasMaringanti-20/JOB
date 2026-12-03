@@ -1,0 +1,5 @@
+TITLE: Graduate Business Analyst
+COMPANY: SAMPLE Insurance Services Ltd
+EXPECT: good
+We are looking for a Graduate Business Analyst to join our Change team in London (hybrid). You will gather and document business requirements, write user stories with acceptance criteria, map AS-IS and TO-BE processes, and support UAT. You will work with stakeholders across operations and IT, produce clear documentation, and help prioritise improvements.
+Requirements: a degree (business, analytics or similar); strong Excel; some SQL; excellent stakeholder communication; attention to detail. Exposure to Agile or Jira is a plus. No prior experience required.

@@ -1,0 +1,4 @@
+TITLE: Data Analyst
+COMPANY: SAMPLE Health Charity
+EXPECT: medium
+We need a Data Analyst to analyse service and fundraising data. You will use SQL and Python (pandas) to clean and analyse data, build Tableau dashboards, carry out statistical analysis and A/B testing, and present findings to stakeholders. 2+ years of experience with SQL and Python required.

@@ -50,3 +50,10 @@ def test_cover_letter_rules(example_resume):
     fake = "Dear Hiring Manager,\nI have 5 years of Tableau experience."
     problems = validate(example_resume, example_resume, fake, allowed_context="Acme Data Analyst")
     assert any("Tableau" in p for p in problems) and any("5" in p for p in problems)
+
+
+def test_claim_inflation_fails(example_resume):
+    t = copy.deepcopy(example_resume)
+    t["basics"]["summary"] = "Expert Python developer with advanced FastAPI skills."
+    problems = validate(example_resume, t)
+    assert any("expert" in p for p in problems) and any("advanced" in p for p in problems)

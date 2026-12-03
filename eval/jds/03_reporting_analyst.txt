@@ -1,0 +1,4 @@
+TITLE: Reporting Analyst
+COMPANY: SAMPLE Housing Association
+EXPECT: good
+Produce monthly management information (MI) and KPI reports for senior leaders. Maintain Excel and Power BI reports, ensure data quality and accuracy, investigate anomalies, and support continuous improvement of reporting processes. You will need strong Excel, experience with Power BI, good communication skills and a methodical approach. GDPR and confidentiality awareness essential.

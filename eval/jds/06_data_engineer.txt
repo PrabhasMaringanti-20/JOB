@@ -1,0 +1,4 @@
+TITLE: Data Engineer
+COMPANY: SAMPLE Fintech
+EXPECT: poor (skills)
+Build data pipelines with Python, Spark, Airflow and dbt on AWS. Maintain Snowflake, CI/CD with GitHub Actions, Docker and Kubernetes. 3+ years of experience in data engineering.

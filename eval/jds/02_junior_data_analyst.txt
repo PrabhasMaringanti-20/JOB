@@ -1,0 +1,4 @@
+TITLE: Junior Data Analyst
+COMPANY: SAMPLE Retail Group
+EXPECT: good
+Join our Insight team as a Junior Data Analyst. You will build and maintain Power BI dashboards, write SQL queries against our data warehouse, clean and validate data, and produce weekly KPI reporting for commercial stakeholders. You'll analyse sales, margin and promotions performance and present insights. Skills: SQL, Power BI (DAX a plus), Excel (pivot tables, VLOOKUP), data visualisation, attention to detail. 0-2 years of experience.

@@ -13,7 +13,7 @@ log = logging.getLogger(__name__)
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 # (low, high) raw-cosine anchors mapped to 0 and 1 for each backend.
-RESCALE = {"embeddings": (0.15, 0.65), "tfidf": (0.02, 0.35)}
+RESCALE = {"embeddings": (0.15, 0.65), "tfidf": (0.03, 0.22)}  # tfidf calibrated on eval/jds; re-check embeddings with run_eval.py
 
 
 def _rescale(x: float, backend: str) -> float:
@@ -49,7 +49,7 @@ class Similarity:
             from sklearn.feature_extraction.text import TfidfVectorizer
             from sklearn.metrics.pairwise import cosine_similarity
 
-            vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True, min_df=1)
+            vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 1), sublinear_tf=True)
             m = vec.fit_transform([resume_text, *jd_texts])
             raw = cosine_similarity(m[1:], m[0]).ravel().tolist()
         return [_rescale(r, self.backend) for r in raw]
