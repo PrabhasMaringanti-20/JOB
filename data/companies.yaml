@@ -1,0 +1,4 @@
+# Public ATS boards to poll (slugs from boards.greenhouse.io/<slug> and jobs.lever.co/<slug>).
+# Keep this to companies that hire in the UK. Leave empty to disable.
+greenhouse: []
+lever: []

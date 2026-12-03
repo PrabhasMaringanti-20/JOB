@@ -1,0 +1,40 @@
+{
+  "basics": {
+    "name": "Alex Example",
+    "label": "Python / AI Developer",
+    "email": "alex@example.com",
+    "phone": "+44 7000 000000",
+    "summary": "Graduate Python developer with hands-on projects in machine learning, NLP and REST APIs. Built a FastAPI service and a retrieval-augmented chatbot with LangChain.",
+    "location": {"city": "London", "countryCode": "GB"}
+  },
+  "work": [
+    {
+      "name": "Example Tech Ltd",
+      "position": "Software Engineering Intern",
+      "location": "London",
+      "startDate": "2025-06",
+      "endDate": "2025-09",
+      "highlights": [
+        "Built REST APIs in Python with FastAPI and PostgreSQL serving 3 internal tools.",
+        "Wrote unit tests with pytest, raising coverage from 40% to 75%.",
+        "Containerised services with Docker and deployed them via GitHub Actions."
+      ]
+    }
+  ],
+  "education": [
+    {"institution": "Example University", "area": "Computer Science", "studyType": "MSc", "startDate": "2024-09", "endDate": "2025-09"}
+  ],
+  "projects": [
+    {
+      "name": "Docs Chatbot",
+      "type": "portfolio",
+      "keywords": ["Python", "LangChain", "RAG"],
+      "highlights": ["Built a retrieval-augmented chatbot over 200 PDF documents using LangChain and sentence embeddings."]
+    }
+  ],
+  "skills": [
+    {"name": "Languages", "keywords": ["Python", "SQL", "JavaScript"]},
+    {"name": "AI/ML", "keywords": ["scikit-learn", "PyTorch", "NLP", "LLMs", "RAG"]},
+    {"name": "Engineering", "keywords": ["FastAPI", "Docker", "Git", "PostgreSQL", "pytest"]}
+  ]
+}

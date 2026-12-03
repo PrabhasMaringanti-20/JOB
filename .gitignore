@@ -1,0 +1,15 @@
+# secrets
+.env
+# local state
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+jobpilot.db
+data/cache/
+data/sponsors.csv
+output/
+# candidate profiles contain personal data (the repo is public): only the example is tracked
+profiles/*
+!profiles/example/
+!profiles/README.md

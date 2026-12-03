@@ -1,0 +1,127 @@
+# Curated skills vocabulary used by the skill extractor and the no-fabrication validator.
+# name: canonical display name; aliases: other spellings (matched case-insensitively on word boundaries).
+# case_sensitive: true for short/ambiguous names (e.g. "R").
+# Add freely — anything not listed here can't be detected as a skill.
+
+# ---------- Data & BI tools ----------
+- {name: SQL, aliases: [sql, t-sql, tsql, structured query language, sql queries, sql querying], category: data}
+- {name: PostgreSQL, aliases: [postgres, postgresql, postgre sql], category: data}
+- {name: MySQL, aliases: [mysql], category: data}
+- {name: SQLite, aliases: [sqlite], category: data}
+- {name: SQL Server, aliases: [ms sql server, microsoft sql server, mssql, ssms], category: data}
+- {name: Oracle, aliases: [oracle database, pl/sql, plsql], category: data}
+- {name: Snowflake, aliases: [snowflake], category: data}
+- {name: BigQuery, aliases: [bigquery, google bigquery], category: data}
+- {name: Databricks, aliases: [databricks], category: data}
+- {name: Microsoft Excel, aliases: [excel, ms excel, advanced excel, microsoft excel, spreadsheets, spreadsheet], category: data}
+- {name: Google Sheets, aliases: [google sheets, gsheets], category: data}
+- {name: Pivot Tables, aliases: [pivot tables, pivot table, pivottables], category: data}
+- {name: VLOOKUP, aliases: [vlookup, xlookup, index match, lookups], category: data}
+- {name: VBA, aliases: [vba, excel macros, macros], category: data}
+- {name: Power BI, aliases: [power bi, powerbi, power-bi, microsoft power bi], category: bi}
+- {name: Power Query, aliases: [power query, powerquery], category: bi}
+- {name: DAX, aliases: [dax, dax measures], category: bi}
+- {name: Tableau, aliases: [tableau], category: bi}
+- {name: Looker, aliases: [looker, looker studio, google data studio, data studio], category: bi}
+- {name: Qlik, aliases: [qlik, qlikview, qlik sense], category: bi}
+- {name: SSRS, aliases: [ssrs, sql server reporting services], category: bi}
+- {name: SSIS, aliases: [ssis], category: bi}
+- {name: Alteryx, aliases: [alteryx], category: data}
+- {name: SAS, aliases: [sas], case_sensitive: true, category: data}
+- {name: SPSS, aliases: [spss, ibm spss], category: data}
+- {name: R, aliases: [R, R programming, RStudio], case_sensitive: true, category: data}
+- {name: Python, aliases: [python, python3], category: programming}
+- {name: pandas, aliases: [pandas], category: programming}
+- {name: NumPy, aliases: [numpy], category: programming}
+- {name: Jupyter, aliases: [jupyter, jupyter notebooks], category: programming}
+- {name: Git, aliases: [git, github, gitlab, version control], category: engineering}
+- {name: Data Visualisation, aliases: [data visualisation, data visualization, data viz, visualisation, visualization, dashboards, dashboard, dashboarding], category: analysis}
+- {name: Data Analysis, aliases: [data analysis, data analytics, analysing data, analyzing data, analytical skills], category: analysis}
+- {name: Data Cleaning, aliases: [data cleaning, data cleansing, data wrangling, data preparation], category: analysis}
+- {name: Data Validation, aliases: [data validation, validation rules, data accuracy, data integrity], category: analysis}
+- {name: Data Quality, aliases: [data quality, data quality checks, data governance], category: analysis}
+- {name: Data Modelling, aliases: [data modelling, data modeling, star schema, dimensional modelling, dimensional modeling], category: analysis}
+- {name: ETL, aliases: [etl, elt, data pipelines, data pipeline], category: data}
+- {name: Statistics, aliases: [statistics, statistical analysis, regression, hypothesis testing, a/b testing], category: analysis}
+- {name: KPI Reporting, aliases: [kpi reporting, kpis, kpi, key performance indicators, performance metrics, metrics reporting], category: analysis}
+- {name: Reporting, aliases: [reporting, management information, mi reporting, mi, report writing, analytical reports], category: analysis}
+- {name: Cohort Analysis, aliases: [cohort analysis], category: analysis}
+- {name: RFM Analysis, aliases: [rfm analysis, rfm], category: analysis}
+- {name: Window Functions, aliases: [window functions], category: data}
+- {name: Forecasting, aliases: [forecasting, forecast, budgeting], category: analysis}
+- {name: Financial Analysis, aliases: [financial analysis, financial modelling, financial modeling, variance analysis, p&l], category: business}
+
+# ---------- Business analysis ----------
+- {name: Requirements Gathering, aliases: [requirements gathering, requirements elicitation, gathering requirements, business requirements, requirements analysis, brd, business requirements document], category: ba}
+- {name: User Stories, aliases: [user stories, user story, acceptance criteria], category: ba}
+- {name: Process Mapping, aliases: [process mapping, process maps, process flows, as-is, to-be, bpmn, visio], category: ba}
+- {name: Process Improvement, aliases: [process improvement, continuous improvement, workflow improvement, lean, six sigma, kaizen], category: ba}
+- {name: Business Analysis, aliases: [business analysis, business analyst], category: ba}
+- {name: Gap Analysis, aliases: [gap analysis, fit-gap, fit gap], category: ba}
+- {name: UAT, aliases: [uat, user acceptance testing], category: ba}
+- {name: Traceability Matrix, aliases: [traceability matrix, requirements traceability], category: ba}
+- {name: Stakeholder Management, aliases: [stakeholder management, stakeholder communication, stakeholder engagement, stakeholders], category: soft}
+- {name: Documentation, aliases: [documentation, process documentation, business documentation], category: ba}
+- {name: Agile, aliases: [agile, scrum, kanban, sprint], category: ba}
+- {name: Jira, aliases: [jira, confluence], category: tools}
+- {name: Project Management, aliases: [project management, pmo, project coordination], category: business}
+- {name: Change Management, aliases: [change management], category: business}
+- {name: Business Case, aliases: [business case, business cases, cost-benefit analysis, options appraisal], category: ba}
+- {name: SAP, aliases: [sap, sap s/4hana, s/4hana, sap erp], case_sensitive: true, category: tools}
+- {name: ERP, aliases: [erp, erp systems], category: tools}
+- {name: CRM, aliases: [crm, salesforce, hubspot, dynamics 365], category: tools}
+- {name: Order-to-Cash, aliases: [order-to-cash, order to cash, o2c], category: business}
+
+# ---------- Business / quality / ops ----------
+- {name: Quality Assurance, aliases: [quality assurance, qa, quality audits, quality auditing, quality control, quality checks], category: ops}
+- {name: Compliance, aliases: [compliance, regulatory requirements, regulatory compliance, policy compliance], category: ops}
+- {name: Risk Management, aliases: [risk management, risk assessment, risk analysis], category: ops}
+- {name: Operations Management, aliases: [operations management, operational performance], category: ops}
+- {name: Market Research, aliases: [market research, competitor research, competitor analysis, market analysis], category: business}
+- {name: Digital Marketing Analytics, aliases: [digital marketing analytics, marketing analytics, google analytics, ga4, web analytics], category: business}
+- {name: Content Moderation, aliases: [content moderation, moderation], category: ops}
+- {name: Record Management, aliases: [record management, records management, record keeping], category: ops}
+- {name: Data Protection, aliases: [data protection, gdpr, confidentiality], category: ops}
+- {name: Strategy, aliases: [business strategy, strategic planning], category: business}
+- {name: Presentation Skills, aliases: [presentation skills, presentations, executive presentation, powerpoint presentations], category: soft}
+- {name: Microsoft PowerPoint, aliases: [powerpoint, ms powerpoint], category: tools}
+- {name: Microsoft Word, aliases: [ms word, microsoft word], category: tools}
+- {name: Microsoft Outlook, aliases: [outlook], category: tools}
+- {name: Microsoft Teams, aliases: [microsoft teams, ms teams], category: tools}
+- {name: Microsoft Office, aliases: [microsoft office, ms office, office 365, microsoft 365, ms office suite], category: tools}
+- {name: Communication, aliases: [communication skills, verbal and written communication, written communication], category: soft}
+- {name: Problem Solving, aliases: [problem solving, problem-solving], category: soft}
+- {name: Attention to Detail, aliases: [attention to detail, detail-oriented, detail oriented], category: soft}
+
+# ---------- Software / AI ----------
+- {name: JavaScript, aliases: [javascript, js], category: programming}
+- {name: TypeScript, aliases: [typescript], category: programming}
+- {name: Java, aliases: [java], case_sensitive: false, category: programming}
+- {name: C#, aliases: [c#, .net, dotnet], category: programming}
+- {name: Go, aliases: [golang], category: programming}
+- {name: FastAPI, aliases: [fastapi], category: programming}
+- {name: Django, aliases: [django], category: programming}
+- {name: Flask, aliases: [flask], category: programming}
+- {name: REST APIs, aliases: [rest api, rest apis, restful, api development], category: engineering}
+- {name: Docker, aliases: [docker], category: engineering}
+- {name: Kubernetes, aliases: [kubernetes, k8s], category: engineering}
+- {name: AWS, aliases: [aws, amazon web services], category: cloud}
+- {name: Azure, aliases: [azure, microsoft azure], category: cloud}
+- {name: GCP, aliases: [gcp, google cloud], category: cloud}
+- {name: CI/CD, aliases: [ci/cd, continuous integration, github actions, jenkins], category: engineering}
+- {name: Linux, aliases: [linux, bash, shell scripting], category: engineering}
+- {name: Machine Learning, aliases: [machine learning, ml], category: ai}
+- {name: Deep Learning, aliases: [deep learning, neural networks], category: ai}
+- {name: NLP, aliases: [nlp, natural language processing], category: ai}
+- {name: LLMs, aliases: [llm, llms, large language models, generative ai, genai, gen ai], category: ai}
+- {name: RAG, aliases: [rag, retrieval augmented generation, retrieval-augmented generation], category: ai}
+- {name: LangChain, aliases: [langchain, llamaindex], category: ai}
+- {name: PyTorch, aliases: [pytorch, torch], category: ai}
+- {name: TensorFlow, aliases: [tensorflow, keras], category: ai}
+- {name: scikit-learn, aliases: [scikit-learn, sklearn], category: ai}
+- {name: Computer Vision, aliases: [computer vision, opencv], category: ai}
+- {name: MLOps, aliases: [mlops, model deployment], category: ai}
+- {name: Spark, aliases: [spark, pyspark, apache spark], category: data}
+- {name: Airflow, aliases: [airflow, apache airflow], category: data}
+- {name: dbt, aliases: [dbt], category: data}
+- {name: Unit Testing, aliases: [unit testing, pytest, test automation], category: engineering}

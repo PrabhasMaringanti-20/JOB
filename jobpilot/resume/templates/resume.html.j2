@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{ b.name }} — CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  body { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; font-size: 10pt; line-height: 1.32; color: #111; }
+  h1 { font-size: 18pt; margin: 0; text-align: center; letter-spacing: .5px; }
+  .contact { text-align: center; font-size: 9.5pt; margin: 3px 0 8px; color: #333; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .8px; border-bottom: 1px solid #444; margin: 10px 0 4px; padding-bottom: 1px; }
+  .row { display: flex; justify-content: space-between; font-weight: bold; margin-top: 5px; }
+  .sub { font-style: italic; color: #333; }
+  .dates { font-weight: normal; white-space: nowrap; padding-left: 8px; }
+  ul { margin: 2px 0 2px 16px; padding: 0; }
+  li { margin: 1px 0; }
+  p { margin: 2px 0; }
+  .skills b { font-weight: bold; }
+</style></head>
+<body>
+<h1>{{ b.name }}</h1>
+<div class="contact">{{ contact | join("  |  ") }}</div>
+
+{% if b.summary %}<h2>Professional Summary</h2><p>{{ b.summary }}</p>{% endif %}
+
+{% if r.education %}<h2>Education</h2>
+{% for e in r.education %}
+<div class="row"><span>{{ e.studyType }}{% if e.area %} in {{ e.area }}{% endif %}</span><span class="dates">{{ e.startDate | d }}{% if e.startDate %} – {% endif %}{{ e.endDate | d }}</span></div>
+<div class="sub">{{ e.institution }}{% if e.location %}, {{ e.location }}{% endif %}{% if e.score %} — {{ e.score }}{% endif %}</div>
+{% if e.courses %}<p>Key modules: {{ e.courses | join("; ") }}</p>{% endif %}
+{% endfor %}{% endif %}
+
+{% if r.skills %}<h2>Skills</h2><div class="skills">
+{% for s in r.skills %}<p><b>{{ s.name }}:</b> {{ s.keywords | join(", ") }}</p>{% endfor %}
+</div>{% endif %}
+
+{% set portfolio = r.projects | selectattr("type", "ne", "academic") | list %}
+{% if portfolio %}<h2>Portfolio Projects</h2>
+{% for p in portfolio %}
+<div class="row"><span>{{ p.name }}</span><span class="dates">{{ p.startDate | d }}{% if p.startDate %} – {% endif %}{{ p.endDate | d }}</span></div>
+{% if p.description or p.keywords %}<div class="sub">{{ p.description }}{% if p.keywords %} | {{ p.keywords | join(", ") }}{% endif %}</div>{% endif %}
+<ul>{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+{% endfor %}{% endif %}
+
+{% if r.work %}<h2>Professional Experience</h2>
+{% for w in r.work %}
+<div class="row"><span>{{ w.position }}</span><span class="dates">{{ w.startDate | d }} – {{ w.endDate | d }}</span></div>
+<div class="sub">{{ w.name }}{% if w.location %}, {{ w.location }}{% endif %}</div>
+<ul>{% for h in w.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+{% endfor %}{% endif %}
+
+{% set academic = r.projects | selectattr("type", "eq", "academic") | list %}
+{% if academic %}<h2>Academic Projects</h2><ul>
+{% for p in academic %}<li><b>{{ p.name }}:</b> {{ p.highlights | join(" ") or p.description }}</li>{% endfor %}
+</ul>{% endif %}
+
+{% if r.additional %}<h2>Additional Information</h2><ul>{% for a in r.additional %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+</body></html>

@@ -1,0 +1,54 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=14mm]{geometry}
+\usepackage{enumitem,titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\normalsize\bfseries\uppercase}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist[itemize]{leftmargin=14pt,itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\entry}[2]{\textbf{#1}\hfill #2\\}
+\begin{document}
+\begin{center}{\LARGE\bfseries << b.name | tex >>}\\[2pt]
+<< contact | map("tex") | join(" \\quad | \\quad ") >>\end{center}
+
+((* if b.summary *))\section{Professional Summary}
+<< b.summary | tex >>
+((* endif *))
+
+((* if r.education *))\section{Education}
+((* for e in r.education *))\entry{<< e.studyType | tex >>((* if e.area *)) in << e.area | tex >>((* endif *))}{<< e.startDate | d | tex >>((* if e.startDate *)) -- ((* endif *))<< e.endDate | d | tex >>}
+\textit{<< e.institution | tex >>}\\
+((* if e.courses *))Key modules: << e.courses | map("tex") | join("; ") >>\\((* endif *))
+((* endfor *))((* endif *))
+
+((* if r.skills *))\section{Skills}
+((* for s in r.skills *))\textbf{<< s.name | tex >>:} << s.keywords | map("tex") | join(", ") >>\\
+((* endfor *))((* endif *))
+
+((* set portfolio = r.projects | selectattr("type", "ne", "academic") | list *))
+((* if portfolio *))\section{Portfolio Projects}
+((* for p in portfolio *))\entry{<< p.name | tex >>}{<< p.startDate | d | tex >>((* if p.startDate *)) -- ((* endif *))<< p.endDate | d | tex >>}
+((* if p.description or p.keywords *))\textit{<< p.description | tex >>((* if p.keywords *)) | << p.keywords | map("tex") | join(", ") >>((* endif *))}
+((* endif *))\begin{itemize}((* for h in p.highlights *))\item << h | tex >>
+((* endfor *))\end{itemize}
+((* endfor *))((* endif *))
+
+((* if r.work *))\section{Professional Experience}
+((* for w in r.work *))\entry{<< w.position | tex >>}{<< w.startDate | d | tex >> -- << w.endDate | d | tex >>}
+\textit{<< w.name | tex >>((* if w.location *)), << w.location | tex >>((* endif *))}
+\begin{itemize}((* for h in w.highlights *))\item << h | tex >>
+((* endfor *))\end{itemize}
+((* endfor *))((* endif *))
+
+((* set academic = r.projects | selectattr("type", "eq", "academic") | list *))
+((* if academic *))\section{Academic Projects}
+\begin{itemize}((* for p in academic *))\item \textbf{<< p.name | tex >>:} << (p.highlights | join(" ") or p.description) | tex >>
+((* endfor *))\end{itemize}((* endif *))
+
+((* if r.additional *))\section{Additional Information}
+\begin{itemize}((* for a in r.additional *))\item << a | tex >>
+((* endfor *))\end{itemize}((* endif *))
+\end{document}

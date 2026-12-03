@@ -1,0 +1,19 @@
+# Copy with `jobpilot init-profile <name>` and edit.
+name: example
+display_name: Alex Example
+telegram_chat_id: ""          # send /start to your bot while `jobpilot serve` runs to get this
+target_titles:               # used for title-match scoring
+  - Python Developer
+  - AI Engineer
+  - Machine Learning Engineer
+  - Graduate Software Engineer
+search_queries: []            # phrases sent to the job APIs; defaults to target_titles
+locations: [United Kingdom]   # "United Kingdom" = anywhere in the UK; or e.g. [London, Manchester]
+remote_ok: true
+min_score: 65                 # only jobs at or above this get tailored + notified
+max_per_day: 20
+max_age_days: 3
+needs_sponsorship: true       # tags/boosts employers on the Home Office sponsor register
+years_experience: 0.5
+min_salary: null
+exclude_keywords: [senior, lead, principal, head of, director, unpaid, commission only]
